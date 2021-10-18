@@ -10,7 +10,7 @@ If you would like a more advanced particle spawning method, I recommend using Cu
 public class MyAnimation extends ParticleAnimation {
 
     public MyAnimation() {
-        super("myanimation", "username", 1) // Here is where you define the animation name, author or speed.
+        super("myanimation", "username", 1) ;// Here is where you define the animation name, author or speed.
     }
 
     // Here we're creating an animation to create a line from the crate to 5 blocks in the sky.
@@ -38,7 +38,7 @@ public class MyAnimation extends GuiAnimation {
     // The winning slot will be the first slot that you input.
     public MyAnimation() {
         // this would rotate the items through the first 9 slots, 4 is first since that is the winning slot
-        super("myanimation", "username", new int[]{4, 5, 6, 7, 1, 2, 3}
+        super("myanimation", "username", new int[]{4, 5, 6, 7, 1, 2, 3});
     }
 
     @Override
@@ -68,13 +68,36 @@ public class MyAnimation extends GuiAnimation {
 public class MyAnimation extends FireworkAnimation {
 
         public MyAnimation() {
-                super("myanimation", "username", 3) // the last number is the time in ticks between each firework launch
+                super("myanimation", "username", 3); // the last number is the time in ticks between each firework launch
         }
 
         @Override
         public void registerFireworks(Location location) {
                 // Register all your fireworks here, The order you register them
-                this.addFirework(location, FireworkEffect.builder().build())
+                this.addFirework(location, FireworkEffect.builder().build());
+        }
+}
+```
+### Custom Animations
+Custom Animations allow free roam with crate animations, however, you'll need to define when the animation is over and run the rewards function, Use the defaults as references.
+```java
+public class MyAnimation extends CustomAnimation {
+        
+        public MyAnimation() {
+                super("myanimation", "username");
+        }
+
+        @Override
+        public void spawn(Crate crate, Location location, Player player) {
+                // This class comes with several methods
+                this.setActive(true); // While this is true, A crate cannot be opened.
+                player.sendMessage(ChatColor.RED + "Waiting for reward...");
+                Bukkit.getScheduler().runTaskLater(() -> {                
+                        List<Reward> rewards = crate.createRewards();
+                        // Just for an example
+                        rewards.forEach(reward -> finishFunction(player)
+                        this.setActive(false);
+                }, 60);
         }
 }
 ```
