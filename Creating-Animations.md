@@ -70,4 +70,11 @@ public class MyAnimation extends FireworkAnimation {
         public MyAnimation() {
                 super("myanimation", "username", 3) // the last number is the time in ticks between each firework launch
         }
+
+        @Override
+        public void registerFireworks(Location location) {
+                // Register all your fireworks here, The order you register them
+                this.addFirework(location, FireworkEffect.builder().build())
+        }
 }
+```
