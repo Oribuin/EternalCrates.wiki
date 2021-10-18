@@ -1,7 +1,11 @@
 ## Getting Started
 The plugin has several utilities to help create new animation effects for each different animation type, This page will cover each guide.
 
+If none of the premade animation classes work for you, We recommend looking at using the CustomAnimations
+
 ## Particle Animations
+This is how you can use the API to spawn particles at the crate, This handles all the complicated particle spawning methods.
+If you would like a more advanced particle spawning method, I recommend using Custom Animations.
 ```java
 public class MyAnimation extends ParticleAnimation {
 
@@ -28,6 +32,7 @@ public class MyAnimation extends ParticleAnimation {
 }
 ```
 ## Spinning GUI Animations
+The GUI Animation is meant to allow cycling of items through a gui, commonly seen in CSGO Crates.
 ```java
 public class MyAnimation extends GuiAnimation {
     // The winning slot will be the first slot that you input.
