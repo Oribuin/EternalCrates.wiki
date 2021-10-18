@@ -78,7 +78,7 @@ public class MyAnimation extends FireworkAnimation {
         }
 }
 ```
-### Custom Animations
+## Custom Animations
 Custom Animations allow free roam with crate animations, however, you'll need to define when the animation is over and run the rewards function, Use the defaults as references.
 ```java
 public class MyAnimation extends CustomAnimation {
