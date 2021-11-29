@@ -8,15 +8,29 @@ We recommend uploading it to a 'libs' folder, alternatively, you can upload it t
 ### Gradle
 ```gradle
 repositories {
-    flatDir {
-        dirs 'libs'
-    }
+    maven { url "https://repo.rosewooddev.io/repository/public/" }
 }
 
 dependencies {
-    compileOnly name: 'EternalCrates-1.0'
+    compileOnly 'xyz.oribuin:eternalcrates:1.0'
 }
 ``` 
+### Maven
+```xml
+<repositories>
+    <repository>
+        <id>rosewood-repo</id>
+        <url>https://repo.rosewooddev.io/repository/public/</url>
+    </repository>
+</repositories>
+
+<dependency>
+  <groupId>xyz.oribuin</groupId>
+  <artifactId>eternalcrates</artifactId>
+  <version>1.0</version>
+  <scope>provided</scope>
+</dependency>
+```
 ## Registering Animations
 You will want to register any animations when the plugin enables, Start by adding the plugin as a depend/softdepend in the plugin.yml, Here's an example.
 ```yaml
