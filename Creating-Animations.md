@@ -19,7 +19,7 @@ public class MyAnimation extends ParticleAnimation {
         final List<Location> locations = new ArrayList<>();
         
         for (double i = 0.0; i <= 10.0; i += 0.5) {
-            locations.add(crateLocation.clone().add(0.0, i, 0)
+            locations.add(crateLocation.clone().add(0.0, i, 0));
         } 
 
         return locations;
