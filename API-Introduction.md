@@ -12,7 +12,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'xyz.oribuin:eternalcrates:1.0'
+    compileOnly 'xyz.oribuin:eternalcrates:1.0.2'
 }
 ``` 
 ### Maven
@@ -27,7 +27,7 @@ dependencies {
 <dependency>
   <groupId>xyz.oribuin</groupId>
   <artifactId>eternalcrates</artifactId>
-  <version>1.0</version>
+  <version>1.0.2</version>
   <scope>provided</scope>
 </dependency>
 ```
